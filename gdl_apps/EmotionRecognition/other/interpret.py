@@ -41,7 +41,7 @@ def get_classes():
 
 def get_pretrained_model(path):
     emo_net = emo_network_from_path(path)
-    emo_net.cuda()
+    emo_net.cpu()
 
     class Net(nn.Module):
 
@@ -54,7 +54,7 @@ def get_pretrained_model(path):
             # print(type(image))
             # print(type(full_batch))
             # print(full_batch.keys())
-            image = image.cuda()
+            image = image.cpu()
             img_size = self.net.config.model.image_size
             if not img_size:
                 img_size = 224
@@ -73,7 +73,7 @@ def get_pretrained_model(path):
 
 
     net = Net(emo_net)
-    net.cuda()
+    net.cpu()
     net.eval()
     return net
 
@@ -121,7 +121,7 @@ def formatted_data_iter():
         batch = next(dataloader)
         for k, v in batch.items():
             if isinstance(v, torch.Tensor):
-                batch[k] = v.cuda()
+                batch[k] = v.cpu()
         images = batch["image"]
         print(images.shape)
         labels = batch["affectnetexp"]

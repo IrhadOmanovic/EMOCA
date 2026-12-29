@@ -91,7 +91,7 @@ def main():
 
     # 1) Load the model
     model = load_model(Path(path_to_models) / model_name)
-    model.cuda()
+    model.cpu()
     model.eval()
 
     # 2) Create a dataset
@@ -100,7 +100,7 @@ def main():
     ## 3) Run the model on the data
     for i in auto.tqdm( range(len(dataset))):
         batch = dataset[i]
-        batch["image"] = batch["image"].cuda()
+        batch["image"] = batch["image"].cpu()
         output = model(batch)
         
         save_images(batch, output, output_folder)

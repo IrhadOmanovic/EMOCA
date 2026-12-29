@@ -121,7 +121,7 @@ def load_deca_and_data(path_to_models=None,
         mode = False
     prefix = stage
     deca.reconfigure(cfg.model, cfg.inout, prefix, downgrade_ok=True, train=mode)
-    deca.cuda()
+    deca.cpu()
     deca.eval()
     print("EMOCA loaded")
     if not load_data:

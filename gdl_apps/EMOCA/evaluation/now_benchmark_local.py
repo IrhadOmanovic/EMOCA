@@ -252,7 +252,7 @@ def main():
         # run_name = "Original_DECA"
 
         deca.eval()
-        deca.cuda()
+        deca.cpu()
         # load_data('/home/rdanecek/Workspace/mount/scratch/face2d3d', 224)
         dataset = load_data(path_to_now,
                             deca.deca.config.image_size)
@@ -274,7 +274,7 @@ def main():
             sample = dataset[i]
             for key, value in sample.items():
                 if isinstance(value, torch.Tensor):
-                    sample[key] = value.cuda()
+                    sample[key] = value.cpu()
 
             with torch.no_grad():
                 values = deca.encode(sample, training=False)

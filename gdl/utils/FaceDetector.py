@@ -81,7 +81,7 @@ class FAN(FaceDetector):
             "filter_threshold": threshold
         }
         self.flip_input = False
-        self.model = face_alignment.FaceAlignment(face_alignment.LandmarksType._2D,
+        self.model = face_alignment.FaceAlignment(face_alignment.LandmarksType.TWO_D,
                                                   device=str(device),
                                                   flip_input=self.flip_input,
                                                   face_detector=self.face_detector,
@@ -155,7 +155,7 @@ class MTCNN(FaceDetector):
         '''
         from facenet_pytorch import MTCNN as mtcnn
         self.device = device
-        self.model = mtcnn(keep_all=True, device=device)
+        self.model = mtcnn(keep_all=True, device='cpu')
 
     def run(self, input, **kwargs):
         '''

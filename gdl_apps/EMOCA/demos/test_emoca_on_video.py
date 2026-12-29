@@ -65,7 +65,7 @@ def reconstruct_video(args):
 
     # ## 2) Load the model
     emoca, conf = load_model(path_to_models, model_name, mode)
-    emoca.cuda()
+    emoca.cpu()
     emoca.eval()
 
     if Path(output_folder).is_absolute():

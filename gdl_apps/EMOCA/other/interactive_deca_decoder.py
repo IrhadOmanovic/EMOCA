@@ -35,7 +35,7 @@ def test(deca, dm=None, image_index = None, values = None, batch=None):
         batch = test_set[image_index]
         for key, val in batch.items():
             if isinstance(val, torch.Tensor):
-                batch[key] = val.cuda()
+                batch[key] = val.cpu()
 
     if batch is not None:
         with torch.no_grad():

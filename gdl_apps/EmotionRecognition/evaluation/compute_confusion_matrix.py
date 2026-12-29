@@ -152,7 +152,7 @@ def validation_set_pass(cfg,
     dl = dm.val_dataloader()
 
 
-    deca.cuda()
+    deca.cpu()
     deca.eval()
 
     prefixes = ['', 'emonet_coarse_', 'emonet_detail_']
@@ -167,7 +167,7 @@ def validation_set_pass(cfg,
     for bi, batch in  enumerate(auto.tqdm(dl)):
         for key in batch.keys():
             if isinstance(batch[key], torch.Tensor):
-                batch[key] = batch[key].cuda()
+                batch[key] = batch[key].cpu()
 
         with torch.no_grad():
             values = deca.forward(batch)

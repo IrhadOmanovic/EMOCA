@@ -58,7 +58,7 @@ def main():
 
     # 1) Load the model
     emoca, conf = load_model(path_to_models, model_name, mode)
-    emoca.cuda()
+    emoca.cpu()
     emoca.eval()
 
     # 2) Create a dataset

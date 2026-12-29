@@ -82,12 +82,12 @@ def load_image_to_batch(image):
             image = image.astype(np.float32)
             image /= 255.
 
-    image = torch.from_numpy(image).cuda()
+    image = torch.from_numpy(image).cpu()
     batch["image"] = image
     if landmark is not None:
-        batch["landmark"] = torch.from_numpy(landmark).cuda()
+        batch["landmark"] = torch.from_numpy(landmark).cpu()
     if seg_im is not None:
-        batch["mask"] = numpy_image_to_torch(seg_im)[None, ...].cuda()
+        batch["mask"] = numpy_image_to_torch(seg_im)[None, ...].cpu()
     return batch
 
 
@@ -120,7 +120,7 @@ class TargetEmotionCriterion(torch.nn.Module):
         # if target_image.shape[2] != self.emonet_loss.size[0] or target_image.shape[3] != self.emonet_loss.size[1]:
         #     target_image = F.interpolate(target_image)
 
-        # target_image = torch.from_numpy(target_image).cuda()
+        # target_image = torch.from_numpy(target_image).cpu()
 
         target_image = load_image_to_batch(target_image)["image"]
 
@@ -217,7 +217,7 @@ class TargetJawCriterion(torch.nn.Module):
                  loss_type="l1"
                  ):
         super().__init__()
-        self.reference_pose = torch.tensor(reference_pose).cuda()
+        self.reference_pose = torch.tensor(reference_pose).cpu()
         self.reference_type = reference_type
         self.loss_type = loss_type
 
@@ -1013,7 +1013,7 @@ def create_emotion_loss(emonet_loss, deca=None):
         emonet = EmoNetLoss( torch.device('cuda:0'), emonet.emonet, emo_feat_loss=feature_metric)
     else:
         emonet = EmoBackboneLoss( torch.device('cuda:0'), emonet, emo_feat_loss=feature_metric)
-    emonet.cuda()
+    emonet.cpu()
     return emonet
 
 
@@ -1029,7 +1029,7 @@ def loss_function_config_v2(target_image, loss_dict, emonet=None, deca=None,
     #         emonet = EmoNetLoss( torch.device('cuda:0'), emonet.emonet)
     #     else:
     #         emonet = EmoBackboneLoss( torch.device('cuda:0'), emonet)
-    #         emonet.cuda()
+    #         emonet.cpu()
     emonet = create_emotion_loss(emonet, deca=deca)
 
     # output_image_key = "predicted_detailed_image"
@@ -1309,7 +1309,7 @@ def single_optimization_v2(path_to_models, relative_to_path, replace_root_path, 
         run_name = "Original_DECA"
 
     deca.eval()
-    deca.cuda()
+    deca.cpu()
 
     emonet_path = kwargs.pop("emonet") if "emonet" in kwargs.keys() else None
     if emonet_path == "None":

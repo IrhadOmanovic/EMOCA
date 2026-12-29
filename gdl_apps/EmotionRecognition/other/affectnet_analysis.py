@@ -115,7 +115,7 @@ def main():
     # for idx in tqdm(range(10)):
         batch = dset[idx]
         images = batch['image'].view(-1, 3, image_size, image_size)
-        images = images.cuda()
+        images = images.cpu()
         with torch.no_grad():
             images = F.interpolate(images, 256, mode='bilinear')
             result = emonet(images, intermediate_features=True)

@@ -17,6 +17,12 @@ def torch_img_to_np(img):
 
 
 def save_obj(emoca, filename, opdict, i=0):
+    import trimesh
+    trimesh.Trimesh(opdict["verts"][i].detach().cpu().numpy(), emoca.deca.flame.faces_tensor.cpu().numpy()).export(filename)
+    return
+    import trimesh
+    trimesh.Trimesh(opdict["verts"][i].detach().cpu().numpy(), emoca.deca.flame.faces_tensor.cpu().numpy()).export(filename)
+    return
     # dense_template_path = '/home/rdanecek/Workspace/Repos/DECA/data/texture_data_256.npy'
     # dense_template_path = '/is/cluster/rdanecek/workspace/repos/DECA/data/texture_data_256.npy'
     dense_template_path = Path(gdl.__file__).parents[1] / 'assets' / "DECA" / "data" / 'texture_data_256.npy'
@@ -75,7 +81,7 @@ def save_codes(output_folder, name, vals, i = None):
 
 
 def test(deca, img):
-    img["image"] = img["image"].cuda()
+    img["image"] = img["image"].cpu()
     if len(img["image"].shape) == 3:
         img["image"] = img["image"].view(1,3,224,224)
     vals = deca.encode(img, training=False)
@@ -91,7 +97,8 @@ def decode(emoca, values, training=False):
         uv_detail_normals = None
         if 'uv_detail_normals' in values.keys():
             uv_detail_normals = values['uv_detail_normals']
-        visualizations, grid_image = emoca._visualization_checkpoint(
+        return values, {}
+    visualizations, grid_image = emoca._visualization_checkpoint(
             values['verts'],
             values['trans_verts'],
             values['ops'],

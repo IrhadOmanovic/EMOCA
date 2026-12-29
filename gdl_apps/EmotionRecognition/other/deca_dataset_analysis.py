@@ -92,7 +92,7 @@ def main():
         batch = dm.training_set[idx]
 
         images = batch['image'].view(-1, 3, config.model.image_size, config.model.image_size)
-        images = images.cuda()
+        images = images.cpu()
         with torch.no_grad():
             result = emonet(images, intermediate_features=True)
         # self.emonet(images, intermediate_features=True)
